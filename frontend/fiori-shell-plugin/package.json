@@ -1,0 +1,21 @@
+{
+  "name": "zpaci-shell-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --config ui5.yaml --open test.html",
+    "start:no-open": "ui5 serve --config ui5.yaml",
+    "build": "ui5 build --config ui5-deploy.yaml --clean-dest --dest dist"
+  },
+  "devDependencies": {
+    "@ui5/cli": "latest",
+    "ui5-middleware-simpleproxy": "latest",
+    "ui5-task-zipper": "latest"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-middleware-simpleproxy",
+      "ui5-task-zipper"
+    ]
+  }
+}

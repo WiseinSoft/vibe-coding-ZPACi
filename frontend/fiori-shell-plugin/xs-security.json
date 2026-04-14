@@ -1,0 +1,19 @@
+{
+  "xsappname": "zpaci-shell-plugin",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.User",
+      "description": "Z-PACi plugin end user scope"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "User",
+      "description": "User role for Z-PACi shell plugin",
+      "scope-references": [
+        "$XSAPPNAME.User"
+      ]
+    }
+  ]
+}

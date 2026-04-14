@@ -1,0 +1,83 @@
+_schema-version: "3.3"
+ID: zpaci-shell-plugin
+version: 0.1.0
+description: Z-PACi UI5 native shell plugin deployment descriptor
+
+modules:
+  - name: zpaci-shell-plugin-ui5
+    type: html5
+    path: .
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+      build-result: dist
+      supported-platforms: []
+
+  - name: zpaci-shell-plugin-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: zpaci-shell-plugin-html5-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: zpaci-shell-plugin-ui5
+          artifacts:
+            - zpaci-shell-plugin.zip
+          target-path: resources/
+
+  - name: zpaci-shell-plugin-approuter
+    type: approuter.nodejs
+    path: approuter
+    requires:
+      - name: zpaci-shell-plugin-uaa
+      - name: zpaci-shell-plugin-destination
+      - name: zpaci-shell-plugin-html5-runtime
+      - name: zpaci-shell-plugin-html5-host
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+
+resources:
+  - name: zpaci-shell-plugin-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: zpaci-shell-plugin-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+        init_data:
+          instance:
+            destinations:
+              - Name: zpaci-backend
+                Type: HTTP
+                ProxyType: Internet
+                URL: https://your-backend-url.example.com
+                Authentication: NoAuthentication
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+            existing_destinations_policy: update
+
+  - name: zpaci-shell-plugin-html5-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: zpaci-shell-plugin-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime

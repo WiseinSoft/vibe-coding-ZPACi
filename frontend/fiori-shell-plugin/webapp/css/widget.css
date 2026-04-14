@@ -1,0 +1,197 @@
+.zpaci-shell-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+}
+
+.zpaci-launcher-container,
+.zpaci-panel-container {
+  position: relative;
+}
+
+.zpaci-hidden {
+  display: none;
+}
+
+.zpaci-panel-container {
+  width: 420px;
+  height: 620px;
+  transition: width 220ms ease, height 220ms ease;
+}
+
+.zpaci-panel-container.zpaci-expanded {
+  width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+}
+
+.zpaci-panel.sapMPanel {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
+}
+
+.zpaci-panel .sapMPanelContent {
+  height: calc(100% - 3rem);
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  padding: 0;
+}
+
+.zpaci-header {
+  background: #f7f9fb;
+}
+
+.zpaci-subtitle {
+  font-size: 0.72rem;
+  color: #5b738b;
+}
+
+.zpaci-health-row {
+  gap: 0.35rem;
+}
+
+.zpaci-health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.zpaci-health-neutral {
+  background: #9baab7;
+}
+
+.zpaci-health-warning {
+  background: #e68a00;
+}
+
+.zpaci-health-healthy {
+  background: #1a8f3f;
+}
+
+.zpaci-health-offline {
+  background: #cc2b2b;
+}
+
+.zpaci-health-text {
+  font-size: 0.68rem;
+  color: #4f6478;
+}
+
+.zpaci-provider-text {
+  font-size: 0.68rem;
+  color: #6a7f93;
+}
+
+.zpaci-scroll {
+  padding: 0.75rem;
+}
+
+.zpaci-message-list {
+  width: 100%;
+}
+
+.zpaci-message {
+  border-radius: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.zpaci-message-assistant {
+  background: #f3f7fc;
+  border: 1px solid #d9e5f2;
+}
+
+.zpaci-message-user {
+  background: #e3f0ff;
+  border: 1px solid #c7ddf7;
+}
+
+.zpaci-message h2,
+.zpaci-message h3,
+.zpaci-message p {
+  margin: 0 0 6px;
+}
+
+.zpaci-message table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.zpaci-message th,
+.zpaci-message td {
+  border: 1px solid #d0d8e2;
+  padding: 6px;
+  font-size: 0.72rem;
+}
+
+.zpaci-loading {
+  margin: 0.5rem 0.75rem;
+  background: #ecf4fe;
+  border: 1px solid #bdd6f7;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  color: #0854a0;
+  font-weight: 600;
+}
+
+.zpaci-footer {
+  border-top: 1px solid #d5dadd;
+  padding: 0.4rem 0.55rem;
+  gap: 0.35rem;
+}
+
+.zpaci-footer .sapMInputBase {
+  flex: 1 1 auto;
+}
+
+.zpaci-send-icon.sapMBtn {
+  min-width: 2rem;
+}
+
+.zpaci-send-icon .sapMBtnInner {
+  border-radius: 999px;
+}
+
+.zpaci-source {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0d4b8f;
+  background: #e0ecfa;
+}
+
+.zpaci-source-fallback {
+  color: #8b5c00;
+  background: #fff3d3;
+}
+
+.zpaci-link-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zpaci-deeplink {
+  display: inline-block;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0a6ed1;
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.zpaci-launcher.sapMBtn {
+  margin-top: 6px;
+}

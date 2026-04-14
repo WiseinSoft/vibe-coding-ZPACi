@@ -1,0 +1,8 @@
+<mvc:View
+  controllerName="zpaci.shell.plugin.controller.Plugin"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+>
+  <!-- Shell plugin host view intentionally stays empty.
+       Floating widget is injected to shell DOM in controller. -->
+</mvc:View>

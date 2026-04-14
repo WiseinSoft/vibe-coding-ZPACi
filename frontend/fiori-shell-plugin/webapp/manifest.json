@@ -1,0 +1,53 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "zpaci.shell.plugin",
+    "type": "component",
+    "title": "Z-PACi Shell Plugin",
+    "dataSources": {
+      "apiKeyConfig": {
+        "uri": "config/api-keys.json",
+        "type": "REST"
+      }
+    },
+    "applicationVersion": {
+      "version": "0.1.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/widget.css"
+        }
+      ]
+    },
+    "rootView": {
+      "viewName": "zpaci.shell.plugin.view.Plugin",
+      "type": "XML",
+      "async": true,
+      "id": "pluginView"
+    }
+  },
+  "sap.flp": {
+    "type": "plugin"
+  },
+  "sap.platform.cf": {
+    "ui5VersionNumber": "1.120.0"
+  }
+}
